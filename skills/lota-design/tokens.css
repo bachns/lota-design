@@ -1,0 +1,252 @@
+/*
+ * LOTA design tokens — v2.1
+ * Industrial / ops-console language. Read DESIGN.md for how to use them.
+ *
+ * Three independent switches, all on <html>:
+ *   data-theme="…"        colour scheme (default: LOTA Graphite, dark)
+ *   data-density="app"    App profile: forms/admin apps (default: Console profile)
+ *   data-font="inter"     Inter as the sans face (default: IBM Plex Sans)
+ *
+ * Only six seed colours are authored per theme (--bg, --text, --accent, --green,
+ * --amber, --red). Every other colour is DERIVED with color-mix(), so switching
+ * theme re-tints the whole UI consistently. Never hard-code a derived colour.
+ *
+ * v2.1 seeds are tuned so that, in every theme, --text, --muted, --accent and the
+ * three status colours reach 4.5:1 on --panel, --surface and --bg, and --accent is
+ * at least ΔE 25 (CIELAB) away from every status colour.
+ */
+
+@import url("./fonts/fonts.css"); /* self-hosted IBM Plex Sans + Mono, Inter (latin + vietnamese) */
+
+:root {
+  color-scheme: dark;
+
+  /* ---- Seeds (default theme: LOTA Graphite) ---- */
+  --bg: #1b1a17;      /* warm graphite, not blue-black */
+  --text: #d6d0c4;    /* warm paper, not pure white */
+  --accent: #e5a04a;  /* amber signal light: the ONLY accent on screen */
+  --green: #9ab37a;   /* ok / live / passed */
+  --amber: #dbc95d;   /* warning / paused / draft: yellow ochre, kept apart from the accent */
+  --red: #e1765a;     /* error / down / failed / destructive */
+  --on-accent: var(--bg); /* text on solid accent or status fills */
+
+  /* ---- Derived surfaces (dark formulas; light themes override below) ---- */
+  --panel: color-mix(in srgb, var(--bg) 90%, var(--text));      /* toolbar, sidebar, cards, dialogs, popovers */
+  --surface: color-mix(in srgb, var(--bg) 95%, var(--text));    /* inputs, wells, table headers, pills */
+  --btn: color-mix(in srgb, var(--bg) 84%, var(--text));        /* hover fill for rows, menu items, quiet buttons */
+  --btn-hover: color-mix(in srgb, var(--bg) 74%, var(--text));  /* pressed / strong hover */
+  --border: color-mix(in srgb, var(--bg) 80%, var(--text));     /* every 1px hairline */
+  --muted: color-mix(in srgb, var(--text) 70%, var(--bg));      /* secondary text, labels, idle icons (AA) */
+  --accent-soft: color-mix(in srgb, var(--accent) 16%, transparent);      /* hover on accent-tinted controls */
+  --accent-wash: color-mix(in srgb, var(--accent) 7%, var(--surface));    /* selected row / pill / nav item fill */
+  --accent-line: color-mix(in srgb, var(--accent) 45%, var(--border));    /* selected row / pill / nav item border */
+
+  /* ---- Status tints: one recipe for chips, alerts, rows, cells ----
+   * fill:   color-mix(in srgb, var(--c) var(--tint-fill), var(--surface))
+   * border: color-mix(in srgb, var(--c) var(--tint-line), var(--border))   */
+  --tint-fill: 9%;
+  --tint-line: 38%;
+
+  /* ---- Chart series (categorical). Status colours are NOT series colours. ----
+   * Max 5 series; fold the rest into "Other" (--chart-other). */
+  --chart-1: var(--accent);
+  --chart-2: color-mix(in srgb, var(--text) 78%, var(--bg));
+  --chart-3: color-mix(in srgb, var(--accent) 52%, var(--bg));
+  --chart-4: color-mix(in srgb, var(--text) 46%, var(--bg));
+  --chart-5: color-mix(in srgb, var(--accent) 50%, var(--text));
+  --chart-other: var(--border);
+  --chart-grid: color-mix(in srgb, var(--border) 70%, transparent);
+
+  /* ---- Typography: one 7-step scale; a profile only picks which step is body ---- */
+  --sans: "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+  --fs-xs: 11px;    /* eyebrows, table headers, captions, chips, kbd */
+  --fs-sm: 12px;    /* Console body · App hints, field labels, pagination */
+  --fs-md: 13px;    /* App body, buttons, inputs, cells */
+  --fs-lg: 15px;    /* dialog / card titles, wordmark, sign-in inputs */
+  --fs-xl: 18px;    /* section titles */
+  --fs-2xl: 22px;   /* page title (19px on phones: use --fs-xl) */
+  --fs-3xl: 28px;   /* KPI numbers, sign-in headline */
+  /* Role aliases (use these in components) */
+  --fs-label: var(--fs-xs);
+  --fs-small: var(--fs-xs);
+  --fs-body: var(--fs-sm);
+  --fs-input: var(--fs-md);
+  --fs-brand: var(--fs-lg);
+  --fs-title: var(--fs-2xl);
+  --lh-body: 1.5;
+  --ls-caps: 0.06em;   /* letter-spacing for the only two caps roles: eyebrow, table header */
+
+  /* ---- Shape: near-square (Console) ---- */
+  --r-1: 2px;  /* chips, kbd, checkboxes, status chip */
+  --r-2: 3px;  /* buttons, rows, menu items, wells */
+  --r-3: 4px;  /* inputs, selects, groups, popovers, cards */
+
+  /* ---- Sizing (Console) ---- */
+  --h-toolbar: 56px;
+  --h-control: 30px;
+  --h-icon-btn: 24px;
+  --h-pill: 26px;
+  --h-chip: 22px;
+  --icon: 15px;          /* stroke icons */
+  --icon-stroke: 1.75;   /* one stroke width for every icon */
+
+  /* ---- Spacing scale (px): 4 · 6 · 8 · 12 · 16 · 20 · 24 · 32 ---- */
+  --s-1: 4px;
+  --s-2: 6px;
+  --s-3: 8px;
+  --s-4: 12px;
+  --s-5: 16px;
+  --s-6: 20px;
+  --s-7: 24px;
+  --s-8: 32px;
+
+  /* ---- Elevation: floating layers only, never in-flow ---- */
+  --shadow-pop: 0 10px 26px rgba(0, 0, 0, 0.36);
+
+  /* ---- Motion: short and plain ---- */
+  --t-fast: 0.14s ease;   /* colour / border / background changes */
+  --t-page: 0.22s ease;   /* page or section entrance (fade + 4px rise) */
+}
+
+/* ---- App profile: forms, admin and data-entry apps. Same language, more air. ---- */
+[data-density="app"] {
+  --fs-small: var(--fs-sm);
+  --fs-body: var(--fs-md);
+  --lh-body: 1.55;
+  --r-1: 3px;
+  --r-2: 4px;
+  --r-3: 6px;
+  --h-toolbar: 58px;
+  --h-control: 34px;
+  --h-icon-btn: 28px;
+  --h-chip: 24px;
+  --icon: 16px;
+}
+
+/* ---- Optional sans face (App profile with long Vietnamese/English prose) ---- */
+[data-font="inter"] {
+  --sans: "Inter", "IBM Plex Sans", "Helvetica Neue", Arial, sans-serif;
+}
+
+/* ---- Base ---- */
+*, *::before, *::after { box-sizing: border-box; }
+html, body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--text);
+  font-family: var(--sans);
+  font-size: var(--fs-body);
+  line-height: var(--lh-body);
+  -webkit-font-smoothing: antialiased;
+  -moz-osx-font-smoothing: grayscale;
+}
+kbd {
+  font-family: var(--mono);
+  font-size: var(--fs-xs);
+  font-weight: 600;
+  padding: 0 5px;
+  border: 1px solid var(--border);
+  border-radius: var(--r-1);
+  background: var(--surface);
+  color: var(--text);
+}
+:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
+::selection { background: var(--accent-soft); color: var(--text); }
+
+/* Hairline scrollbars */
+::-webkit-scrollbar { width: 6px; height: 6px; }
+::-webkit-scrollbar-track { background: var(--bg); }
+::-webkit-scrollbar-thumb { background: var(--border); border-radius: var(--r-1); }
+::-webkit-scrollbar-thumb:hover { background: var(--muted); }
+
+/* Stepped blink for live dots (2s, steps(2, jump-none)); never a pulsing halo */
+@keyframes lota-blink { 0%, 100% { opacity: 1; } 50% { opacity: 0.25; } }
+/* Page / section entrance */
+@keyframes page-in { from { opacity: 0; transform: translateY(4px); } to { opacity: 1; transform: none; } }
+.page-enter { animation: page-in var(--t-page) both; }
+
+/* Loading placeholder: flat block, opacity pulse (no shimmer gradient) */
+@keyframes lota-pulse { 0%, 100% { opacity: 0.55; } 50% { opacity: 1; } }
+.skeleton {
+  display: block;
+  background: var(--btn);
+  border-radius: var(--r-1);
+  animation: lota-pulse 1.6s ease-in-out infinite;
+}
+
+/* Scroll edges: a colourless mask fade appears only on the edge that has more
+ * content. Progressive: browsers without scroll-driven animations show no fade. */
+@property --fade-top { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@property --fade-bottom { syntax: "<length>"; inherits: false; initial-value: 0px; }
+@keyframes lota-scroll-edges {
+  0%   { --fade-top: 0px;  --fade-bottom: 22px; }
+  6%   { --fade-top: 22px; --fade-bottom: 22px; }
+  94%  { --fade-top: 22px; --fade-bottom: 22px; }
+  100% { --fade-top: 22px; --fade-bottom: 0px; }
+}
+@supports (animation-timeline: scroll()) {
+  .scroll-edges {
+    -webkit-mask-image: linear-gradient(to bottom, transparent 0, #000 var(--fade-top), #000 calc(100% - var(--fade-bottom)), transparent 100%);
+    mask-image: linear-gradient(to bottom, transparent 0, #000 var(--fade-top), #000 calc(100% - var(--fade-bottom)), transparent 100%);
+    animation: lota-scroll-edges linear both;
+    animation-timeline: scroll(self);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after {
+    animation-duration: 0.01ms !important;
+    animation-iteration-count: 1 !important;
+    transition-duration: 0.01ms !important;
+    scroll-behavior: auto !important;
+  }
+}
+
+/* ======================================================================
+ * Dark themes (15 alternates). Seeds only; derivation is shared.
+ * UI seeds are tuned for contrast and may differ from the scheme's ANSI
+ * colours in themes.json (which colour terminal/log text only).
+ * ====================================================================== */
+[data-theme="tabby"] { --bg: #171717; --text: #cacaca; --accent: #a5c7ff; --green: #b1e969; --amber: #ebd99c; --red: #ff615a; }
+[data-theme="dracula"] { --bg: #282a36; --text: #f8f8f2; --accent: #d6acff; --green: #50fa7b; --amber: #f1fa8c; --red: #fd8a84; }
+[data-theme="one-dark"] { --bg: #282c34; --text: #bdc4d1; --accent: #4dc4ff; --green: #98c379; --amber: #e5c07b; --red: #f9828b; --muted: color-mix(in srgb, var(--text) 80%, var(--bg)); }
+[data-theme="monokai"] { --bg: #272822; --text: #f8f8f2; --accent: #82e5f8; --green: #a6e22e; --amber: #f4bf75; --red: #fd809c; }
+[data-theme="nord"] { --bg: #2e3440; --text: #d8dee9; --accent: #96b6d7; --green: #a3be8c; --amber: #ebcb8b; --red: #fb979f; --muted: color-mix(in srgb, var(--text) 76%, var(--bg)); }
+[data-theme="solarized-dark"] { --bg: #002b36; --text: #b1bfbf; --accent: #4ba4e9; --green: #93a823; --amber: #c49823; --red: #fe7266; --muted: color-mix(in srgb, var(--text) 80%, var(--bg)); }
+[data-theme="gruvbox-dark"] { --bg: #282828; --text: #ebdbb2; --accent: #89ab9e; --green: #aaaa35; --amber: #d79921; --red: #fe7f6f; }
+[data-theme="tokyo-night"] { --bg: #1a1b26; --text: #c0caf5; --accent: #8db0ff; --green: #9ece6a; --amber: #e0af68; --red: #f7768e; }
+[data-theme="catppuccin-mocha"] { --bg: #1e1e2e; --text: #cdd6f4; --accent: #74a8fc; --green: #a6e3a1; --amber: #f9e2af; --red: #f38ba8; }
+[data-theme="github-dark"] { --bg: #0d1117; --text: #c9d1d9; --accent: #79c0ff; --green: #3fb950; --amber: #d29922; --red: #ff7b72; }
+[data-theme="material"] { --bg: #263238; --text: #eeffff; --accent: #9cbcff; --green: #c3e88d; --amber: #ffcb6b; --red: #ff949d; }
+[data-theme="night-owl"] { --bg: #011627; --text: #d6deeb; --accent: #82aaff; --green: #22da6e; --amber: #addb67; --red: #f65a56; }
+[data-theme="ayu-dark"] { --bg: #0b0e14; --text: #bfbdb6; --accent: #59c2ff; --green: #7fd962; --amber: #f9af4f; --red: #ea6c73; }
+[data-theme="cobalt2"] { --bg: #193549; --text: #ffffff; --accent: #8bb7fd; --green: #38de21; --amber: #ffe50a; --red: #ff9993; }
+[data-theme="tomorrow-night"] { --bg: #1d1f21; --text: #c5c8c6; --accent: #7aa6da; --green: #b5bd68; --amber: #f0c674; --red: #e27a79; --muted: color-mix(in srgb, var(--text) 72%, var(--bg)); }
+
+/* ======================================================================
+ * Light themes (3). Canvas = --bg; content sits on near-white paper (--panel).
+ * Light themes need their own derivation: mixing toward white, lighter shadow.
+ * To add one: put its id in this selector list AND give it a seed line below.
+ * ====================================================================== */
+[data-theme="lota-paper"],
+[data-theme="github-light"],
+[data-theme="dracula-light"] {
+  color-scheme: light;
+  --on-accent: #ffffff;
+  --panel: color-mix(in srgb, var(--bg) 28%, #ffffff);
+  --surface: color-mix(in srgb, var(--bg) 94%, var(--text));
+  --btn: color-mix(in srgb, var(--bg) 89%, var(--text));
+  --btn-hover: color-mix(in srgb, var(--bg) 82%, var(--text));
+  --border: color-mix(in srgb, var(--bg) 83%, var(--text));
+  --muted: color-mix(in srgb, var(--text) 68%, var(--bg));
+  --accent-soft: color-mix(in srgb, var(--accent) 12%, transparent);
+  --accent-wash: color-mix(in srgb, var(--accent) 6%, var(--panel));
+  --accent-line: color-mix(in srgb, var(--accent) 42%, var(--border));
+  --chart-3: color-mix(in srgb, var(--accent) 50%, #ffffff);
+  --chart-4: color-mix(in srgb, var(--text) 40%, var(--bg));
+  --shadow-pop: 0 10px 26px rgba(15, 23, 42, 0.12);
+}
+[data-theme="lota-paper"] { --bg: #f3efe6; --text: #22201c; --accent: #975303; --green: #376630; --amber: #6e5d02; --red: #b43826; }
+[data-theme="github-light"] { --bg: #f6f8fa; --text: #1f2328; --accent: #0165d6; --green: #117a32; --amber: #8f6003; --red: #ce202d; }
+[data-theme="dracula-light"] { --bg: #f7f6fb; --text: #282a36; --accent: #6c47d9; --green: #017a3f; --amber: #925e01; --red: #c92542; --muted: color-mix(in srgb, var(--text) 70%, var(--bg)); }

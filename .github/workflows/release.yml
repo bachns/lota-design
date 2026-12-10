@@ -1,0 +1,24 @@
+name: release
+
+on:
+  push:
+    tags: ["v*"]
+
+permissions:
+  contents: write
+
+jobs:
+  release:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - name: Check tokens
+        run: python3 scripts/check-contrast.py
+      - name: Build lota-design.zip (for Claude.ai / Claude Desktop upload)
+        run: cd skills && zip -r ../lota-design.zip lota-design
+      - name: Create the GitHub release
+        env:
+          GH_TOKEN: ${{ github.token }}
+        run: |
+          notes=$(awk -v v="${GITHUB_REF_NAME#v}" '$0 ~ "^## "v {f=1; next} /^## / {f=0} f' CHANGELOG.md)
+          gh release create "$GITHUB_REF_NAME" lota-design.zip --title "$GITHUB_REF_NAME" --notes "$notes"

@@ -1,0 +1,33 @@
+# Changelog
+
+Versions follow [Semantic Versioning](https://semver.org/). A change to a seed colour or a derived
+formula changes what users see, so it is at least a minor version.
+
+## 2.1.0 — 2026-12-10
+
+First public release.
+
+- Accent kept at least ΔE 25 from every status colour. The warning colour in LOTA Graphite and
+  LOTA Paper moves from amber to yellow ochre.
+- Every theme measured: text, muted text, accent and status colours reach 4.5:1 on panel, surface
+  and canvas. Per-theme `--muted` overrides where needed. `scripts/check-contrast.py` runs in CI.
+- Lighter tints: `--tint-fill` 9%, `--tint-line` 38%; `--accent-wash` 7% (6% on light themes).
+- One 7-step type scale (`--fs-xs` … `--fs-3xl`) with role aliases; caps only for eyebrows and
+  table headers (`--ls-caps`).
+- One stroke icon set (Lucide, `--icon-stroke: 1.75`).
+- Status chips in sentence case without a border; roles and categories as neutral tags.
+- Scroll-edge fade (`.scroll-edges`) for dialogs and long lists; skeleton loading (`.skeleton`).
+- New component specs: tabs, toast, tooltip, switch, progress, countdown, upload, date field,
+  chart palette (`--chart-1` … `--chart-5`).
+- Specimen fits a 390px phone without horizontal scroll.
+- Adapters for Cursor, GitHub Copilot, Codex (`AGENTS.md`), Gemini CLI and Antigravity; packaged
+  as a Claude Code plugin.
+
+## 2.0.0
+
+- Two density profiles (Console, App) on one token set; Inter as an alternative sans.
+- Three light themes (`lota-paper`, `github-light`, `dracula-light`).
+
+## 1.0.0
+
+- Extracted from the LOTA log-tail monitor: seed colours, derived surfaces, IBM Plex, 16 dark themes.

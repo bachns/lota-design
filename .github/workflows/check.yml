@@ -1,0 +1,30 @@
+name: check
+
+on:
+  push:
+    branches: [main]
+  pull_request:
+
+permissions:
+  contents: read
+
+jobs:
+  tokens:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Contrast and accent separation in every theme
+        run: python3 scripts/check-contrast.py
+      - name: Manifests are valid JSON
+        run: |
+          for f in .claude-plugin/*.json skills/lota-design/themes.json; do
+            python3 -m json.tool "$f" > /dev/null && echo "ok $f"
+          done
+      - name: No banned styles in the specimen or tokens
+        run: |
+          ! grep -nE 'backdrop-filter|filter: *blur|(linear|radial|conic)-gradient' \
+              skills/lota-design/tokens.css skills/lota-design/reference.html \
+            | grep -v 'mask-image'
