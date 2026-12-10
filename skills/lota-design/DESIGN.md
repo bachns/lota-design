@@ -108,7 +108,7 @@ muddy.
 
 - **Dark (16):** `lota` (default) plus 15 alternates in `tokens.css`.
   `themes.json` holds their 16-colour ANSI palettes for terminal/log text.
-- **Light (3):** `lota-paper`, `github-light`, `dracula-light`. Light themes use
+- **Light (4):** `lota-paper`, `github-light`, `dracula-light`, `light-owl`. Light themes use
   their own derivation block. To add one, add its id to that selector list **and**
   give it a seed line.
 - Products ship a **curated subset** (e.g. 3 dark + 3 light). Avoid near-duplicates:
@@ -419,6 +419,7 @@ This is the only place hex colours and off-scale sizes are allowed in components
 | `lota-paper` | 12.6 | 4.7 | 4.6 | 5.3 | 5.1 | 4.6 | 26 |
 | `github-light` | 13.2 | 4.8 | 4.6 | 4.6 | 4.6 | 4.6 | 113 |
 | `dracula-light` | 11.9 | 4.7 | 4.9 | 4.5 | 4.6 | 4.6 | 96 |
+| `light-owl` | 10.3 | 4.5 | 4.6 | 4.5 | 4.6 | 4.6 | 86 |
 
 - Every icon-only button has an accessible name (aria-label or tooltip title).
 - Status is never colour-only: chips carry a word, palettes carry a legend, timers

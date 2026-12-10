@@ -225,13 +225,14 @@ kbd {
 [data-theme="tomorrow-night"] { --bg: #1d1f21; --text: #c5c8c6; --accent: #7aa6da; --green: #b5bd68; --amber: #f0c674; --red: #e27a79; --muted: color-mix(in srgb, var(--text) 72%, var(--bg)); }
 
 /* ======================================================================
- * Light themes (3). Canvas = --bg; content sits on near-white paper (--panel).
+ * Light themes (4). Canvas = --bg; content sits on near-white paper (--panel).
  * Light themes need their own derivation: mixing toward white, lighter shadow.
  * To add one: put its id in this selector list AND give it a seed line below.
  * ====================================================================== */
 [data-theme="lota-paper"],
 [data-theme="github-light"],
-[data-theme="dracula-light"] {
+[data-theme="dracula-light"],
+[data-theme="light-owl"] {
   color-scheme: light;
   --on-accent: #ffffff;
   --panel: color-mix(in srgb, var(--bg) 28%, #ffffff);
@@ -250,3 +251,4 @@ kbd {
 [data-theme="lota-paper"] { --bg: #f3efe6; --text: #22201c; --accent: #975303; --green: #376630; --amber: #6e5d02; --red: #b43826; }
 [data-theme="github-light"] { --bg: #f6f8fa; --text: #1f2328; --accent: #0165d6; --green: #117a32; --amber: #8f6003; --red: #ce202d; }
 [data-theme="dracula-light"] { --bg: #f7f6fb; --text: #282a36; --accent: #6c47d9; --green: #017a3f; --amber: #925e01; --red: #c92542; --muted: color-mix(in srgb, var(--text) 70%, var(--bg)); }
+[data-theme="light-owl"] { --bg: #f0f0f0; --text: #302f42; --accent: #3561bf; --green: #007550; --amber: #8a5d00; --red: #c62026; --muted: color-mix(in srgb, var(--text) 72%, var(--bg)); }

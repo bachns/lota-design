@@ -13,7 +13,7 @@ and follow them.
 | File | Read it for |
 | :-- | :-- |
 | `DESIGN.md` | Principles, the two profiles, colour/theme rules, typography, every component spec, accessibility (with measured contrast per theme), MUI notes, Do/Don't, checklist. **Read first.** |
-| `tokens.css` | All variables: seeds, derived surfaces, type, radii, sizes, spacing, motion; `data-density="app"`, `data-font="inter"`; 16 dark + 3 light `[data-theme]` blocks; base styles (focus, scrollbars, keyframes, reduced motion). Copy into the project. |
+| `tokens.css` | All variables: seeds, derived surfaces, type, radii, sizes, spacing, motion; `data-density="app"`, `data-font="inter"`; 16 dark + 4 light `[data-theme]` blocks; base styles (focus, scrollbars, keyframes, reduced motion). Copy into the project. |
 | `reference.html` | Live specimen. Open it and use its switcher (theme · density · sans) or deep-link `reference.html#theme=lota-paper&density=app&font=inter`. Copy component CSS from its `<style>` block. |
 | `themes.json` | 16-colour ANSI palettes for the dark themes (terminal/log colouring, theme pickers). |
 | `fonts/` | Self-hosted IBM Plex Sans + Mono and Inter (latin + vietnamese) and `fonts.css`. |

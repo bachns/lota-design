@@ -23,7 +23,7 @@ the stylesheet of [LOTA](https://github.com/bachns/lota), a real-time log-tail m
 | :-- | :-- |
 | [`skills/lota-design/SKILL.md`](skills/lota-design/SKILL.md) | Entry point for the agent: when to use the skill, the procedure, the hard rules. |
 | [`DESIGN.md`](skills/lota-design/DESIGN.md) | The contract: principles, two density profiles, colour rules, type scale, icons, every component, accessibility, copy, React + MUI notes, Do/Don't, checklist. |
-| [`tokens.css`](skills/lota-design/tokens.css) | All CSS variables. Six seed colours per theme; panels, borders, tints and muted text are derived with `color-mix()`. 16 dark and 3 light themes. |
+| [`tokens.css`](skills/lota-design/tokens.css) | All CSS variables. Six seed colours per theme; panels, borders, tints and muted text are derived with `color-mix()`. 16 dark and 4 light themes. |
 | [`reference.html`](skills/lota-design/reference.html) | Specimen of every component, built from the tokens. |
 | [`themes.json`](skills/lota-design/themes.json) | 16-colour ANSI palettes for terminal and log views. |
 | [`fonts/`](skills/lota-design/fonts) | IBM Plex Sans, IBM Plex Mono and Inter (latin + vietnamese), self-hosted. |
@@ -94,7 +94,7 @@ The full list is in `DESIGN.md` §12 and the checklist in §13.
 
 Dark: `lota` (default), `tabby`, `dracula`, `one-dark`, `monokai`, `nord`, `solarized-dark`,
 `gruvbox-dark`, `tokyo-night`, `catppuccin-mocha`, `github-dark`, `material`, `night-owl`,
-`ayu-dark`, `cobalt2`, `tomorrow-night`. Light: `lota-paper`, `github-light`, `dracula-light`.
+`ayu-dark`, `cobalt2`, `tomorrow-night`. Light: `lota-paper`, `github-light`, `dracula-light`, `light-owl`.
 
 UI seeds are tuned from each original palette until they pass the rules above, so they can differ
 slightly from the terminal colours in `themes.json`. Lowest contrast of each colour against panel,
@@ -121,6 +121,7 @@ surface and canvas, as measured by [`scripts/check-contrast.py`](scripts/check-c
 | `lota-paper` | 12.65 | 4.71 | 4.59 | 5.26 | 5.06 | 4.62 | 26 |
 | `github-light` | 13.24 | 4.76 | 4.59 | 4.57 | 4.58 | 4.55 | 113 |
 | `dracula-light` | 11.87 | 4.67 | 4.94 | 4.54 | 4.58 | 4.58 | 96 |
+| `light-owl` | 10.30 | 4.52 | 4.59 | 4.53 | 4.55 | 4.56 | 86 |
 
 CI runs the same script on every push and pull request.
 
@@ -137,7 +138,7 @@ screenshot of `reference.html#theme=<id>`. Any change to a token also needs `DES
 License 1.1 ([`fonts/OFL.txt`](skills/lota-design/fonts/OFL.txt)): IBM Plex © IBM Corp., Inter ©
 The Inter Project Authors. Theme palettes are adapted from their original projects (Dracula, Nord,
 Solarized, Gruvbox, Tokyo Night, Catppuccin, GitHub Primer, One Dark, Monokai, Material, Night Owl,
-Ayu, Cobalt2, Tomorrow, Tabby); the names belong to their authors.
+Ayu, Cobalt2, Tomorrow, Tabby, Light Owl); the names belong to their authors.
 
 ---
 
@@ -159,7 +160,7 @@ Hoặc clone repo rồi chạy `./adapters/install.sh`. Với Cursor, Copilot, C
 `skills/lota-design` vào dự án thành `design/lota-design/` và thêm file quy tắc tương ứng trong
 `adapters/` (xem bảng ở mục *Install*).
 
-Toàn bộ 19 theme đều đạt chuẩn tương phản WCAG AA (≥ 4.5:1), được kiểm tra tự động bằng
+Toàn bộ 20 theme đều đạt chuẩn tương phản WCAG AA (≥ 4.5:1), được kiểm tra tự động bằng
 `scripts/check-contrast.py`. Font hỗ trợ đầy đủ tiếng Việt.
 
 Xem trực tiếp: https://bachns.github.io/lota-design/

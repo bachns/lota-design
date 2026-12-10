@@ -20,6 +20,7 @@ First public release.
 - New component specs: tabs, toast, tooltip, switch, progress, countdown, upload, date field,
   chart palette (`--chart-1` … `--chart-5`).
 - Specimen fits a 390px phone without horizontal scroll.
+- New light theme `light-owl` (from Light Owl): canvas `#f0f0f0`, panel ≈ `#fbfbfb`, accent `#3561bf`.
 - Adapters for Cursor, GitHub Copilot, Codex (`AGENTS.md`), Gemini CLI and Antigravity; packaged
   as a Claude Code plugin.
 
