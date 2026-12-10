@@ -1,9 +1,9 @@
 ---
 name: lota-design
-description: Apply the LOTA "industrial / ops-console" UI language (v2.1) — six seed colours with everything else derived, one accent per theme, flat 1px hairlines, near-square corners (≤6px), no gradients or glows; IBM Plex Sans (or Inter) + IBM Plex Mono; one Lucide stroke icon set; a 7-step type scale; AA contrast in every dark and light theme; a dense Console profile and a roomier App profile for admin/forms. Use when building or restyling an interface (dashboard, monitoring or admin tool, exam/assessment app, log viewer, toolbar, form, dialog, table, settings panel) to match LOTA, or when asked for a design that "doesn't look AI-made", "industrial", "ops console", "terminal-like" or "like LOTA".
+description: Apply the LOTA "industrial / ops-console" UI language (v2.2) — six seed colours with everything else derived, one accent per theme, flat 1px hairlines, near-square corners (≤6px), no gradients or glows; IBM Plex Sans (or Inter) + IBM Plex Mono; one Lucide stroke icon set; a 7-step type scale; AA contrast in every dark and light theme; a dense Console profile and a roomier App profile for admin/forms. Use when building or restyling an interface (dashboard, monitoring or admin tool, exam/assessment app, log viewer, toolbar, form, dialog, table, settings panel) to match LOTA, or when asked for a design that "doesn't look AI-made", "industrial", "ops console", "terminal-like" or "like LOTA".
 ---
 
-# LOTA design (v2.1)
+# LOTA design (v2.2)
 
 A complete, already-approved visual language. Do not reinvent it: load the files
 and follow them.

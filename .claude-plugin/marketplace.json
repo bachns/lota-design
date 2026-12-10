@@ -6,7 +6,7 @@
       "name": "lota-design",
       "source": "./",
       "description": "Industrial / ops-console UI language for AI agents: six seed colours, one accent, flat hairlines, IBM Plex, 19 AA-checked themes, Console and App profiles.",
-      "version": "2.1.0",
+      "version": "2.2.0",
       "category": "design"
     }
   ]

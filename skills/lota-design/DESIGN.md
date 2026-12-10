@@ -1,4 +1,4 @@
-# LOTA design language — v2.1
+# LOTA design language — v2.2
 
 An industrial, ops-console style for tools people operate all day: monitors,
 admin consoles, exam/assessment systems, dashboards. It should read like
@@ -12,6 +12,9 @@ instrumentation, not like a marketing site.
 
 Not to be confused with Material, Fluent, glassmorphism, neumorphism,
 neo-brutalism, or IBM Carbon (only the typeface is shared).
+
+**v2.2 changes:**
+- The default theme `lota` uses the Night Owl colours; the old warm default is now `lota-graphite`.
 
 **v2.1 changes:**
 - Warning hue moved away from the accent in LOTA and LOTA Paper.
@@ -66,16 +69,20 @@ One language, two densities. Pick per product, not per screen.
 Each theme authors six seeds; `--on-accent` is `--bg` on dark themes and white on
 light ones.
 
-| Seed | Role | LOTA Graphite | LOTA Paper |
+| Seed | Role | LOTA Night Owl (default) | LOTA Paper |
 | :-- | :-- | :-- | :-- |
-| `--bg` | page canvas | `#1b1a17` | `#f3efe6` |
-| `--text` | primary text | `#d6d0c4` | `#22201c` |
-| `--accent` | primary action, selection, focus, links | `#e5a04a` amber | `#975303` burnt amber |
-| `--green` | ok, live, passed, published, submitted | `#9ab37a` | `#376630` |
-| `--amber` | warning, paused, draft, in progress | `#dbc95d` yellow ochre | `#6e5d02` dark ochre |
-| `--red` | error, down, failed, expired, destructive | `#e1765a` | `#b43826` |
+| `--bg` | page canvas | `#011627` | `#f3efe6` |
+| `--text` | primary text | `#d6deeb` | `#22201c` |
+| `--accent` | primary action, selection, focus, links | `#82aaff` periwinkle blue | `#975303` burnt amber |
+| `--green` | ok, live, passed, published, submitted | `#22da6e` | `#376630` |
+| `--amber` | warning, paused, draft, in progress | `#addb67` yellow-green | `#6e5d02` dark ochre |
+| `--red` | error, down, failed, expired, destructive | `#f65a56` | `#b43826` |
 
-The status "amber" is deliberately **yellow ochre**, not amber. With an amber brand
+The default takes its colours from Night Owl. The previous warm default is kept as
+`lota-graphite` (`#1b1a17` canvas, `#e5a04a` amber accent).
+
+In the amber-accent themes (`lota-graphite`, `lota-paper`) the status "amber" is
+deliberately **yellow ochre**, not amber. With an amber brand
 accent, an amber warning was indistinguishable from the accent (ΔE 9–14): admin
 looked like "in progress", info looked like warning. Seeds were tuned in OKLab, so
 hue is kept and only lightness moves. The ANSI palettes in `themes.json` are untouched.
@@ -106,7 +113,8 @@ muddy.
 
 ### 3.3 Themes
 
-- **Dark (16):** `lota` (default) plus 15 alternates in `tokens.css`.
+- **Dark (16):** `lota` (default, Night Owl colours) plus 15 alternates in `tokens.css`,
+  including `lota-graphite` (the previous warm default).
   `themes.json` holds their 16-colour ANSI palettes for terminal/log text.
 - **Light (4):** `lota-paper`, `github-light`, `dracula-light`, `light-owl`. Light themes use
   their own derivation block. To add one, add its id to that selector list **and**
@@ -400,7 +408,8 @@ This is the only place hex colours and off-scale sizes are allowed in components
 
 | Theme | text | muted | accent | green | amber | red | accent ↔ nearest status (ΔE) |
 | :-- | --: | --: | --: | --: | --: | --: | --: |
-| `lota` | 9.1 | 4.9 | 6.3 | 6.0 | 8.3 | 4.6 | 26 |
+| `lota` | 10.9 | 5.7 | 6.4 | 7.9 | 9.2 | 4.6 | 96 |
+| `lota-graphite` | 9.1 | 4.9 | 6.3 | 6.0 | 8.3 | 4.6 | 26 |
 | `tabby` | 8.9 | 4.8 | 8.5 | 10.2 | 10.4 | 4.9 | 64 |
 | `dracula` | 9.9 | 5.4 | 5.6 | 7.7 | 9.4 | 4.6 | 60 |
 | `one-dark` | 6.4 | 4.6 | 5.7 | 5.6 | 6.5 | 4.6 | 72 |
@@ -412,7 +421,6 @@ This is the only place hex colours and off-scale sizes are allowed in components
 | `catppuccin-mocha` | 8.9 | 4.9 | 5.4 | 8.7 | 10.1 | 5.6 | 61 |
 | `github-dark` | 10.1 | 5.3 | 8.0 | 6.1 | 6.2 | 6.2 | 87 |
 | `material` | 9.4 | 5.2 | 5.1 | 7.0 | 6.4 | 4.6 | 61 |
-| `night-owl` | 10.9 | 5.7 | 6.4 | 7.9 | 9.2 | 4.6 | 96 |
 | `ayu-dark` | 8.7 | 4.7 | 8.3 | 9.4 | 8.8 | 5.4 | 86 |
 | `cobalt2` | 9.4 | 5.2 | 4.6 | 5.2 | 7.4 | 4.6 | 68 |
 | `tomorrow-night` | 7.9 | 4.6 | 5.2 | 6.6 | 8.2 | 4.6 | 65 |

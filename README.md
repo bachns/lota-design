@@ -92,8 +92,8 @@ The full list is in `DESIGN.md` §12 and the checklist in §13.
 
 ## Themes and contrast
 
-Dark: `lota` (default), `tabby`, `dracula`, `one-dark`, `monokai`, `nord`, `solarized-dark`,
-`gruvbox-dark`, `tokyo-night`, `catppuccin-mocha`, `github-dark`, `material`, `night-owl`,
+Dark: `lota` (default, Night Owl colours), `lota-graphite`, `tabby`, `dracula`, `one-dark`, `monokai`, `nord`, `solarized-dark`,
+`gruvbox-dark`, `tokyo-night`, `catppuccin-mocha`, `github-dark`, `material`,
 `ayu-dark`, `cobalt2`, `tomorrow-night`. Light: `lota-paper`, `github-light`, `dracula-light`, `light-owl`.
 
 UI seeds are tuned from each original palette until they pass the rules above, so they can differ
@@ -102,7 +102,8 @@ surface and canvas, as measured by [`scripts/check-contrast.py`](scripts/check-c
 
 | Theme | text | muted | accent | green | amber | red | min ΔE accent |
 | :-- | --: | --: | --: | --: | --: | --: | --: |
-| `lota` | 9.06 | 4.93 | 6.27 | 6.03 | 8.30 | 4.60 | 26 |
+| `lota` | 10.86 | 5.67 | 6.40 | 7.93 | 9.18 | 4.56 | 96 |
+| `lota-graphite` | 9.06 | 4.93 | 6.27 | 6.03 | 8.30 | 4.60 | 26 |
 | `tabby` | 8.89 | 4.82 | 8.47 | 10.22 | 10.36 | 4.93 | 64 |
 | `dracula` | 9.87 | 5.43 | 5.62 | 7.67 | 9.42 | 4.58 | 60 |
 | `one-dark` | 6.39 | 4.56 | 5.68 | 5.56 | 6.49 | 4.59 | 72 |
@@ -114,7 +115,6 @@ surface and canvas, as measured by [`scripts/check-contrast.py`](scripts/check-c
 | `catppuccin-mocha` | 8.90 | 4.90 | 5.37 | 8.66 | 10.13 | 5.56 | 61 |
 | `github-dark` | 10.08 | 5.30 | 8.00 | 6.13 | 6.16 | 6.17 | 87 |
 | `material` | 9.38 | 5.23 | 5.09 | 7.02 | 6.45 | 4.59 | 61 |
-| `night-owl` | 10.86 | 5.67 | 6.40 | 7.93 | 9.18 | 4.56 | 96 |
 | `ayu-dark` | 8.73 | 4.65 | 8.27 | 9.38 | 8.81 | 5.39 | 86 |
 | `cobalt2` | 9.39 | 5.22 | 4.60 | 5.21 | 7.36 | 4.58 | 68 |
 | `tomorrow-night` | 7.87 | 4.61 | 5.24 | 6.60 | 8.24 | 4.61 | 65 |

@@ -3,6 +3,13 @@
 Versions follow [Semantic Versioning](https://semver.org/). A change to a seed colour or a derived
 formula changes what users see, so it is at least a minor version.
 
+## 2.2.0 — 2026-12-10
+
+- The default theme `lota` now uses the Night Owl colours: canvas `#011627`, text `#d6deeb`,
+  accent `#82aaff`, status `#22da6e` / `#addb67` / `#f65a56`. The old warm default moves to the
+  new id `lota-graphite`. `night-owl` is no longer a separate theme; `data-theme="night-owl"`
+  still works and falls back to the default.
+
 ## 2.1.0 — 2026-12-10
 
 First public release.

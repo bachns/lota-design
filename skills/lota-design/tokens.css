@@ -1,9 +1,9 @@
 /*
- * LOTA design tokens — v2.1
+ * LOTA design tokens — v2.2
  * Industrial / ops-console language. Read DESIGN.md for how to use them.
  *
  * Three independent switches, all on <html>:
- *   data-theme="…"        colour scheme (default: LOTA Graphite, dark)
+ *   data-theme="…"        colour scheme (default: LOTA Night Owl, dark)
  *   data-density="app"    App profile: forms/admin apps (default: Console profile)
  *   data-font="inter"     Inter as the sans face (default: IBM Plex Sans)
  *
@@ -21,13 +21,13 @@
 :root {
   color-scheme: dark;
 
-  /* ---- Seeds (default theme: LOTA Graphite) ---- */
-  --bg: #1b1a17;      /* warm graphite, not blue-black */
-  --text: #d6d0c4;    /* warm paper, not pure white */
-  --accent: #e5a04a;  /* amber signal light: the ONLY accent on screen */
-  --green: #9ab37a;   /* ok / live / passed */
-  --amber: #dbc95d;   /* warning / paused / draft: yellow ochre, kept apart from the accent */
-  --red: #e1765a;     /* error / down / failed / destructive */
+  /* ---- Seeds (default theme: LOTA Night Owl) ---- */
+  --bg: #011627;      /* deep night blue */
+  --text: #d6deeb;    /* cool paper, not pure white */
+  --accent: #82aaff;  /* periwinkle blue: the ONLY accent on screen */
+  --green: #22da6e;   /* ok / live / passed */
+  --amber: #addb67;   /* warning / paused / draft: Night Owl's yellow-green */
+  --red: #f65a56;     /* error / down / failed / destructive */
   --on-accent: var(--bg); /* text on solid accent or status fills */
 
   /* ---- Derived surfaces (dark formulas; light themes override below) ---- */
@@ -205,9 +205,11 @@ kbd {
 
 /* ======================================================================
  * Dark themes (15 alternates). Seeds only; derivation is shared.
+ * lota-graphite is the pre-2.2 default (warm graphite + amber accent).
  * UI seeds are tuned for contrast and may differ from the scheme's ANSI
  * colours in themes.json (which colour terminal/log text only).
  * ====================================================================== */
+[data-theme="lota-graphite"] { --bg: #1b1a17; --text: #d6d0c4; --accent: #e5a04a; --green: #9ab37a; --amber: #dbc95d; --red: #e1765a; }
 [data-theme="tabby"] { --bg: #171717; --text: #cacaca; --accent: #a5c7ff; --green: #b1e969; --amber: #ebd99c; --red: #ff615a; }
 [data-theme="dracula"] { --bg: #282a36; --text: #f8f8f2; --accent: #d6acff; --green: #50fa7b; --amber: #f1fa8c; --red: #fd8a84; }
 [data-theme="one-dark"] { --bg: #282c34; --text: #bdc4d1; --accent: #4dc4ff; --green: #98c379; --amber: #e5c07b; --red: #f9828b; --muted: color-mix(in srgb, var(--text) 80%, var(--bg)); }
@@ -219,7 +221,6 @@ kbd {
 [data-theme="catppuccin-mocha"] { --bg: #1e1e2e; --text: #cdd6f4; --accent: #74a8fc; --green: #a6e3a1; --amber: #f9e2af; --red: #f38ba8; }
 [data-theme="github-dark"] { --bg: #0d1117; --text: #c9d1d9; --accent: #79c0ff; --green: #3fb950; --amber: #d29922; --red: #ff7b72; }
 [data-theme="material"] { --bg: #263238; --text: #eeffff; --accent: #9cbcff; --green: #c3e88d; --amber: #ffcb6b; --red: #ff949d; }
-[data-theme="night-owl"] { --bg: #011627; --text: #d6deeb; --accent: #82aaff; --green: #22da6e; --amber: #addb67; --red: #f65a56; }
 [data-theme="ayu-dark"] { --bg: #0b0e14; --text: #bfbdb6; --accent: #59c2ff; --green: #7fd962; --amber: #f9af4f; --red: #ea6c73; }
 [data-theme="cobalt2"] { --bg: #193549; --text: #ffffff; --accent: #8bb7fd; --green: #38de21; --amber: #ffe50a; --red: #ff9993; }
 [data-theme="tomorrow-night"] { --bg: #1d1f21; --text: #c5c8c6; --accent: #7aa6da; --green: #b5bd68; --amber: #f0c674; --red: #e27a79; --muted: color-mix(in srgb, var(--text) 72%, var(--bg)); }

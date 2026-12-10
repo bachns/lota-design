@@ -3,8 +3,8 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LOTA design reference · v2.1</title>
-  <!-- Specimen of the LOTA design language (v2.1). All values come from ./tokens.css
+  <title>LOTA design reference · v2.2</title>
+  <!-- Specimen of the LOTA design language (v2.2). All values come from ./tokens.css
        (which also loads ./fonts/fonts.css). Use the switcher to see every theme,
        both density profiles and both sans faces. -->
   <link rel="stylesheet" href="./tokens.css" />
@@ -1137,17 +1137,17 @@
     </header>
 
     <main class="spec">
-      <h1>LOTA design reference · v2.1</h1>
+      <h1>LOTA design reference · v2.2</h1>
       <p class="lead">Industrial / ops-console language: one accent per theme, flat 1px hairlines, near-square corners, no gradients or glows. Two density profiles share every token: <b>Console</b> (the LOTA toolbar above) and <b>App</b> (forms and admin apps, section 3). All values come from <b>tokens.css</b>; rules are in <b>DESIGN.md</b>.</p>
 
       <div class="switcher" role="group" aria-label="Specimen settings">
         <label>Theme
           <select id="themeSel" aria-label="Theme">
             <optgroup label="Dark">
-              <option value="lota">LOTA Graphite</option><option value="github-dark">GitHub Dark</option><option value="nord">Nord</option>
+              <option value="lota">LOTA Night Owl</option><option value="lota-graphite">LOTA Graphite</option><option value="github-dark">GitHub Dark</option><option value="nord">Nord</option>
               <option value="tokyo-night">Tokyo Night</option><option value="catppuccin-mocha">Catppuccin Mocha</option><option value="dracula">Dracula</option>
               <option value="one-dark">One Dark</option><option value="gruvbox-dark">Gruvbox Dark</option><option value="solarized-dark">Solarized Dark</option>
-              <option value="monokai">Monokai</option><option value="material">Material</option><option value="night-owl">Night Owl</option>
+              <option value="monokai">Monokai</option><option value="material">Material</option>
               <option value="ayu-dark">Ayu Dark</option><option value="cobalt2">Cobalt2</option><option value="tomorrow-night">Tomorrow Night</option><option value="tabby">Tabby</option>
             </optgroup>
             <optgroup label="Light">
@@ -1243,9 +1243,9 @@
       <section class="grid g2">
         <div>
           <h2>Console · data surface (terminal / log)</h2>
-          <div class="term"><span style="color:#77716a">16:29:47.012</span> <b style="color:#e5826a">[nginx.access ]</b> <span style="color:#d36a4e;font-weight:600">[500]</span> <span style="color:#7fae9f">192.0.2.32</span> <b>GET </b> /api/v1/verify <span style="color:#dcb062">(0.287s)</span>
-<span style="color:#77716a">16:29:47.020</span> <b style="color:#c9a2bb">[api_gateway ]</b> <span style="color:#9ab37a;font-weight:600">[200]</span> <span style="color:#7fae9f">192.0.2.81</span> <b>POST</b> /api/v1/sign <span style="color:#77716a">(101ms)</span>
-<span style="color:#7c9cb8">"level"</span><span style="color:#77716a">:</span> <span style="color:#9ab37a">"info"</span><span style="color:#77716a">,</span> <span style="color:#7c9cb8">"latency"</span><span style="color:#77716a">:</span> <span style="color:#dcb062">101</span></div>
+          <div class="term"><span style="color:#637777">16:29:47.012</span> <b style="color:#ef5350">[nginx.access ]</b> <span style="color:#ef5350;font-weight:600">[500]</span> <span style="color:#21c7a8">192.0.2.32</span> <b>GET </b> /api/v1/verify <span style="color:#addb67">(0.287s)</span>
+<span style="color:#637777">16:29:47.020</span> <b style="color:#c792ea">[api_gateway ]</b> <span style="color:#22da6e;font-weight:600">[200]</span> <span style="color:#21c7a8">192.0.2.81</span> <b>POST</b> /api/v1/sign <span style="color:#637777">(101ms)</span>
+<span style="color:#82aaff">"level"</span><span style="color:#637777">:</span> <span style="color:#22da6e">"info"</span><span style="color:#637777">,</span> <span style="color:#82aaff">"latency"</span><span style="color:#637777">:</span> <span style="color:#addb67">101</span></div>
           <p class="note">Log colours come from the 16-colour ANSI palette in <b>themes.json</b>, not from the UI tokens.</p>
         </div>
         <div>
