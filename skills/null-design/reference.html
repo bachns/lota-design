@@ -38,19 +38,19 @@
       display: flex;
       align-items: center;
       gap: 14px;
-      height: 56px;
+      height: var(--h-toolbar);
       padding: 0 14px 0 16px;
       background: var(--panel);
       border-bottom: 1px solid var(--border);
       position: relative;
       z-index: 20;
-      font-size: var(--fs-sm);
+      font-size: var(--fs-body);
     }
     .app.zen .topbar { display: none; }
 
     .icon {
-      width: 15px;
-      height: 15px;
+      width: var(--icon);
+      height: var(--icon);
       flex: none;
       stroke: currentColor;
       fill: none;
@@ -163,16 +163,16 @@
       display: inline-flex;
       align-items: center;
       gap: 7px;
-      height: 30px;
+      height: var(--h-control);
       padding: 0 8px 0 10px;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 4px;
+      border-radius: var(--r-3);
       color: var(--text);
-      font-size: var(--fs-sm);
+      font-size: var(--fs-body);
       font-weight: 600;
       cursor: pointer;
-      transition: border-color 0.15s, background 0.15s;
+      transition: border-color var(--t-fast), background var(--t-fast);
     }
     .picker-btn:hover { background: var(--btn); }
     .picker-btn .count {
@@ -198,8 +198,8 @@
       width: 280px;
       background: var(--panel);
       border: 1px solid var(--border);
-      border-radius: 4px;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
+      border-radius: var(--r-3);
+      box-shadow: var(--shadow-pop);
       overflow: hidden;
       z-index: 30;
     }
@@ -294,7 +294,7 @@
       display: inline-flex;
       align-items: center;
       gap: 6px;
-      height: 26px;
+      height: var(--h-pill);
       padding: 0 4px 0 10px;
       border: 1px solid var(--border);
       background: var(--surface);
@@ -342,7 +342,7 @@
     .controls {
       display: flex;
       align-items: center;
-      gap: 8px;
+      gap: var(--s-3);
       flex: none;
     }
 
@@ -368,15 +368,15 @@
     .search input:not(:placeholder-shown) ~ kbd { display: none; }
 
     input[type="text"], select {
-      height: 30px;
+      height: var(--h-control);
       background: var(--surface);
       border: 1px solid var(--border);
       color: var(--text);
-      border-radius: 4px;
-      font-size: var(--fs-sm);
+      border-radius: var(--r-3);
+      font-size: var(--fs-body);
       font-family: inherit;
       outline: none;
-      transition: border-color 0.15s, box-shadow 0.15s, width 0.2s;
+      transition: border-color var(--t-fast), width 0.2s;
     }
     input[type="text"]::placeholder { color: var(--muted); }
     input[type="text"]:focus, select:focus {
@@ -402,20 +402,21 @@
     .rate-select {
       display: flex;
       align-items: center;
-      height: 30px;
+      height: var(--h-control);
       padding-left: 9px;
       gap: 2px;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 4px;
+      border-radius: var(--r-3);
       color: var(--muted);
+      transition: border-color var(--t-fast);
     }
     .rate-select:focus-within {
       border-color: var(--accent);
       box-shadow: none;
     }
     .rate-select select {
-      height: 28px;
+      height: calc(var(--h-control) - 2px);
       border: none;
       background: transparent;
       box-shadow: none;
@@ -426,26 +427,26 @@
     .btn-group {
       display: flex;
       align-items: center;
-      height: 30px;
+      height: var(--h-control);
       padding: 2px;
       gap: 2px;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 4px;
+      border-radius: var(--r-3);
     }
     .icon-btn {
       position: relative;
       display: inline-grid;
       place-items: center;
-      width: 30px;
-      height: 24px;
+      width: calc(var(--h-icon-btn) + 6px);
+      height: var(--h-icon-btn);
       padding: 0;
       border: none;
-      border-radius: 3px;
+      border-radius: var(--r-2);
       background: transparent;
       color: var(--muted);
       cursor: pointer;
-      transition: background 0.15s, color 0.15s;
+      transition: background-color var(--t-fast), color var(--t-fast);
     }
     .icon-btn:hover { background: var(--btn); color: var(--text); }
     .icon-btn:focus-visible { outline: 2px solid var(--accent); outline-offset: 1px; }
@@ -469,11 +470,12 @@
       left: 50%;
       transform: translate(-50%, -3px);
       padding: 5px 8px;
-      border-radius: 3px;
-      background: color-mix(in srgb, var(--panel) 70%, #000);
+      border-radius: var(--r-2);
+      background: var(--panel);
       border: 1px solid var(--border);
+      box-shadow: var(--shadow-pop);
       color: var(--text);
-      font-size: var(--fs-xs);
+      font-size: var(--fs-sm);
       font-weight: 500;
       white-space: nowrap;
       pointer-events: none;
@@ -495,11 +497,11 @@
       display: flex;
       align-items: center;
       gap: 8px;
-      height: 30px;
+      height: var(--h-control);
       padding: 0 10px;
       background: var(--surface);
       border: 1px solid var(--border);
-      border-radius: 4px;
+      border-radius: var(--r-3);
       white-space: nowrap;
       cursor: default;
       position: relative;
@@ -572,9 +574,9 @@
       padding: 14px;
       background: var(--panel);
       border: 1px solid var(--border);
-      border-radius: 4px;
-      box-shadow: 0 8px 20px rgba(0, 0, 0, 0.35);
-      font-size: var(--fs-sm);
+      border-radius: var(--r-3);
+      box-shadow: var(--shadow-pop);
+      font-size: var(--fs-body);
     }
     .settings-panel.open {
       display: block;
@@ -863,11 +865,7 @@
       letter-spacing: var(--ls-caps); text-transform: uppercase; color: var(--muted); }
     .switcher select { height: 28px; padding: 0 8px; background: var(--surface); color: var(--text); border: 1px solid var(--border);
       border-radius: var(--r-2); font: inherit; font-size: var(--fs-sm); text-transform: none; letter-spacing: 0; }
-    .seg { display: inline-flex; border: 1px solid var(--border); border-radius: var(--r-2); overflow: hidden; }
-    .seg button { height: 26px; padding: 0 10px; border: 0; background: transparent; color: var(--muted); font: inherit; font-size: var(--fs-sm); cursor: pointer;
-      transition: background-color var(--t-fast), color var(--t-fast); }
-    .seg button + button { border-left: 1px solid var(--border); }
-    .seg button[aria-pressed="true"] { background: var(--accent-wash); color: var(--text); font-weight: 600; }
+    .switcher .seg button { height: 26px; font-size: var(--fs-sm); }
 
     /* ---------- App profile components ---------- */
     .a-label { font-size: var(--fs-label); font-weight: 600; letter-spacing: var(--ls-caps); text-transform: uppercase; color: var(--muted); }
@@ -890,6 +888,13 @@
     .a-btn.quiet:hover { background: var(--btn); }
     .a-btn:disabled { background: var(--btn); border-color: var(--btn); color: var(--muted); cursor: default; filter: none; }
     .a-btn .icon { width: var(--icon); height: var(--icon); }
+    .seg { display: inline-flex; border: 1px solid var(--border); border-radius: var(--r-2); background: var(--surface); overflow: hidden; }
+    .seg button { height: calc(var(--h-control) - 2px); padding: 0 10px; border: 0; background: transparent; color: var(--muted); font: inherit; font-size: var(--fs-body); cursor: pointer;
+      transition: background-color var(--t-fast), color var(--t-fast); }
+    .seg button + button { border-left: 1px solid var(--border); }
+    .seg button:hover { background: var(--btn); color: var(--text); }
+    .seg button[aria-pressed="true"] { background: var(--accent-wash); color: var(--text); font-weight: 600; }
+    .seg button:focus-visible { outline-offset: -2px; }
     .kpis { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 14px; }
     .kpi { padding: 16px 18px; }
     .kpi-top { display: flex; justify-content: space-between; align-items: center; gap: 8px; }
@@ -1317,6 +1322,11 @@
             <button class="a-btn quiet" type="button">Skip</button>
             <button class="a-btn primary" type="button" disabled>Disabled</button>
           </div>
+          <div class="row" style="margin-top:12px">
+            <span class="seg" role="group" aria-label="Time range"><button type="button" aria-pressed="true">24 hours</button><button type="button" aria-pressed="false">7 days</button><button type="button" aria-pressed="false">30 days</button></span>
+            <span class="seg" role="group" aria-label="View mode"><button type="button" aria-pressed="true">Table</button><button type="button" aria-pressed="false">Raw</button></span>
+          </div>
+          <p class="note">Segmented control: 2–4 short options, flush 1px dividers, no inner padding or nested border box. For 5+ categories, use Tabs or Picker + Pills.</p>
           <div class="alerts" style="margin-top:14px">
             <div class="alert"><svg class="icon" viewBox="0 0 24 24"><circle cx="12" cy="12" r="9"/><path d="M12 11v6M12 7.5v.5"/></svg><span>Answers are saved automatically every time you pick an option.</span></div>
             <div class="alert ok"><svg class="icon" viewBox="0 0 24 24"><path d="M5 12.5l4.5 4.5L19 7"/></svg><span>Import finished: 77 questions added, 0 skipped.</span></div>
@@ -1421,7 +1431,7 @@
         seg.addEventListener('click', function (e) {
           var b = e.target.closest('button'); if (!b) return;
           seg.querySelectorAll('button').forEach(function (x) { x.setAttribute('aria-pressed', String(x === b)); });
-          var attr = seg.dataset.attr;
+          var attr = seg.dataset.attr; if (!attr) return;
           if (b.dataset.v) root.dataset[attr] = b.dataset.v; else delete root.dataset[attr];
         });
       });

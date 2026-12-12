@@ -255,6 +255,14 @@ are **never** status-coloured.
 - Disabled = `--btn` fill + `--muted` text.
 - Height follows `--h-control`.
 
+**Segmented control (button group).**
+- Use for **2–4** short, mutually exclusive text options (e.g. view mode, density, time range).
+- Container: `inline-flex`, `1px` `--border`, `--r-2`, `overflow: hidden`, **no inner padding**.
+- Segments: height `calc(var(--h-control) - 2px)` (or `26px` in compact toolbars), `padding: 0 10px`, `border: 0`, sentence case, `--muted` text (`--fs-sm` in Console, `--fs-md` in App), hover `--btn` + `--text`.
+- Dividers: `1px` `--border` between adjacent buttons (`button + button { border-left: 1px solid var(--border); }`).
+- Selected (`aria-pressed="true"`): `--accent-wash` fill, `--text` `600`. **Never** put a second 4-sided border box around the active button inside a padded wrapper.
+- For **5 or more** categories/filters, use **Tabs**, a **Select**, or **Picker + Pills** instead of a segmented bar.
+
 **Inputs & selects.**
 - Field: `--surface` fill, 1px `--border`, `--r-2/3`. Hover border is accent 55%; focus border is `--accent`.
 - Error: `--red` border with `--fs-sm` red text below.
@@ -308,24 +316,38 @@ The label row above it shows name and `done / total` (tabular).
 
 ### 7.2 Console profile (NULL)
 
-**Toolbar.** 56px, `--panel`, bottom hairline, one row, 14px gaps:
-brand · status chip · divider · picker + active pills · (flex) · search · selects ·
-icon-button group · stats. Wraps to two rows under 900px; on phones the controls wrap
-and never widen the page.
+**Toolbar.** `--h-toolbar` (`56px` Console / `58px` App), `--panel`, bottom hairline, one row, `14px` gaps:
+brand · status chip · divider · picker + active pills · (flex) · `.controls` (search ·
+icon-prefixed selects · icon-button group · stats). Wraps to two rows under 900px; on phones
+the controls wrap and never widen the page.
+
+**Toolbar controls (`.controls`).**
+- Gap `--s-3` (`8px`). Every item in the right-hand strip shares `--h-control` height (`30px`
+  Console / `34px` App), `--surface` fill, `1px` `--border`, and `--r-3` corners so inputs,
+  selects, button groups and stats align on a single baseline.
+- **Toolbar search (`.search`):** leading `14px` `--muted` icon, trailing `<kbd>/</kbd>`
+  shortcut hint (hidden on `:focus` or when non-empty), expands on focus (`170px` → `230px`),
+  `accent 60%` border when active.
+- **Icon-prefixed select (`.rate-select`):** `--h-control` `--surface` frame with a leading
+  `--muted` icon and a borderless transparent `<select>` inside; highlights the outer frame
+  with `--accent` via `:focus-within`.
 
 **Pills.**
-- 26px, Plex Mono `--fs-sm`.
+- `--h-pill` (`26px`), Plex Mono `--fs-sm`.
 - Active: `--accent-wash` + `--accent-line` + a 5px accent square.
 - The trailing × turns red-tinted on hover. Pills scroll horizontally with a mask fade.
 
 **Picker + checkbox menu.**
-- Picker: 30px button with icon, label, `n/m` badge and chevron.
+- Picker: `--h-control` button with icon, label, `n/m` badge and chevron.
 - Menu: 280px wide. Header = eyebrow + `All`/`None` text actions in accent.
 - Checkbox: 16px square, filled accent, with a bg-coloured tick.
 
-**Icon-button group.**
-- One bordered container (30px, 2px padding and gaps). Buttons are 30×24.
-- Toggled on = accent on `--accent-soft`.
+**Icon-button group (`.btn-group`).**
+- One `--h-control` `--surface` container (`--r-3`, `1px` `--border`, `2px` padding and gaps).
+  Buttons inside are `(var(--h-icon-btn) + 6px)` × `--h-icon-btn` (`30×24` Console / `34×28` App),
+  `--r-2`, `--muted` icon → `--text` + `--btn` on hover.
+- Toggled on = `--accent` on `--accent-soft` (no inner border); paused/warning toggle =
+  `--amber` on `16% --amber`; every button has an accessible name and `Action · Key` tooltip.
 
 **Stats.** Plex Mono `--fs-md` bold number + `--fs-xs` muted unit; optional 56×18
 stepped 1.5px sparkline, no area fill.
