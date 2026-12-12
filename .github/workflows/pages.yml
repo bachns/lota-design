@@ -25,7 +25,7 @@ jobs:
       - name: Build site from the skill folder
         run: |
           mkdir _site
-          cp -R skills/lota-design/. _site/
+          cp -R skills/null-design/. _site/
           cp _site/reference.html _site/index.html
       - uses: actions/configure-pages@v5
       - uses: actions/upload-pages-artifact@v3

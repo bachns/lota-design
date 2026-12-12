@@ -1,4 +1,4 @@
-# LOTA design language — v2.2
+# NULL design language — v2.2
 
 An industrial, ops-console style for tools people operate all day: monitors,
 admin consoles, exam/assessment systems, dashboards. It should read like
@@ -6,7 +6,7 @@ instrumentation, not like a marketing site.
 
 - **Values** live in `tokens.css`. **Components** live in `reference.html`
   (open it; it has a theme, density and font switcher).
-- **Origin:** the LOTA log-tail monitor ([github.com/bachns/lota](https://github.com/bachns/lota), `web/`).
+- **Origin:** the real-time log-tail monitor ([github.com/bachns/lota](https://github.com/bachns/lota), `web/`).
   **Second implementation:** an internal exam/assessment system (React + MUI, App profile). When a product and this file disagree, fix whichever is
   wrong and keep tokens, specimen and this file in step.
 
@@ -14,10 +14,10 @@ Not to be confused with Material, Fluent, glassmorphism, neumorphism,
 neo-brutalism, or IBM Carbon (only the typeface is shared).
 
 **v2.2 changes:**
-- The default theme `lota` uses the Night Owl colours; the old warm default is now `lota-graphite`.
+- The default theme `null` uses the Night Owl colours; the old warm default is now `null-graphite`.
 
 **v2.1 changes:**
-- Warning hue moved away from the accent in LOTA and LOTA Paper.
+- Warning hue moved away from the accent in NULL Graphite and NULL Paper.
 - Every theme reaches AA.
 - Lighter tints.
 - One 7-step type scale, and caps only for eyebrows and table headers.
@@ -60,7 +60,7 @@ One language, two densities. Pick per product, not per screen.
 | Shell | full-bleed toolbar + popovers | top bar 58px + sidebar 248px + page header |
 | Eyebrows | Plex Mono, caps, 11px | sans, caps, 11px |
 | Font | IBM Plex Sans + Mono | Plex Sans, or Inter (`data-font="inter"`) + Plex Mono / tabular figures |
-| Example | LOTA log monitor | exam / admin app |
+| Example | NULL log monitor | exam / admin app |
 
 ## 3. Colour
 
@@ -69,7 +69,7 @@ One language, two densities. Pick per product, not per screen.
 Each theme authors six seeds; `--on-accent` is `--bg` on dark themes and white on
 light ones.
 
-| Seed | Role | LOTA Night Owl (default) | LOTA Paper |
+| Seed | Role | NULL Night Owl (default) | NULL Paper |
 | :-- | :-- | :-- | :-- |
 | `--bg` | page canvas | `#011627` | `#f3efe6` |
 | `--text` | primary text | `#d6deeb` | `#22201c` |
@@ -79,9 +79,9 @@ light ones.
 | `--red` | error, down, failed, expired, destructive | `#f65a56` | `#b43826` |
 
 The default takes its colours from Night Owl. The previous warm default is kept as
-`lota-graphite` (`#1b1a17` canvas, `#e5a04a` amber accent).
+`null-graphite` (`#1b1a17` canvas, `#e5a04a` amber accent).
 
-In the amber-accent themes (`lota-graphite`, `lota-paper`) the status "amber" is
+In the amber-accent themes (`null-graphite`, `null-paper`) the status "amber" is
 deliberately **yellow ochre**, not amber. With an amber brand
 accent, an amber warning was indistinguishable from the accent (ΔE 9–14): admin
 looked like "in progress", info looked like warning. Seeds were tuned in OKLab, so
@@ -113,10 +113,10 @@ muddy.
 
 ### 3.3 Themes
 
-- **Dark (16):** `lota` (default, Night Owl colours) plus 15 alternates in `tokens.css`,
-  including `lota-graphite` (the previous warm default).
+- **Dark (16):** `null` (default, Night Owl colours) plus 15 alternates in `tokens.css`,
+  including `null-graphite` (the previous warm default).
   `themes.json` holds their 16-colour ANSI palettes for terminal/log text.
-- **Light (4):** `lota-paper`, `github-light`, `dracula-light`, `light-owl`. Light themes use
+- **Light (4):** `null-paper`, `github-light`, `dracula-light`, `light-owl`. Light themes use
   their own derivation block. To add one, add its id to that selector list **and**
   give it a seed line.
 - Products ship a **curated subset** (e.g. 3 dark + 3 light). Avoid near-duplicates:
@@ -225,7 +225,7 @@ tooltips, badges, error messages.
 
 ### 7.1 Shared
 
-**Brand mark.** LOTA uses the *Live Tail Bars* mark: four stacked 2px-radius bars,
+**Brand mark.** NULL uses the *Live Tail Bars* mark: four stacked 2px-radius bars,
 the bottom row in `--accent`, the others in `--text`/`--muted` at 65–82% opacity
 (see `reference.html`). Other products use a **solid accent block** (9–10 × 18px,
 1px radius) before the wordmark. A brand mark never uses a gradient.
@@ -306,7 +306,7 @@ The label row above it shows name and `done / total` (tabular).
 - Muted 32–36px stroke icon, one bold line saying what is missing, one muted line saying what happens next.
 - Inside a horizontally scrolling table, wrap it in `position: sticky; left: 16px`.
 
-### 7.2 Console profile (LOTA)
+### 7.2 Console profile (NULL)
 
 **Toolbar.** 56px, `--panel`, bottom hairline, one row, 14px gaps:
 brand · status chip · divider · picker + active pills · (flex) · search · selects ·
@@ -408,8 +408,8 @@ This is the only place hex colours and off-scale sizes are allowed in components
 
 | Theme | text | muted | accent | green | amber | red | accent ↔ nearest status (ΔE) |
 | :-- | --: | --: | --: | --: | --: | --: | --: |
-| `lota` | 10.9 | 5.7 | 6.4 | 7.9 | 9.2 | 4.6 | 96 |
-| `lota-graphite` | 9.1 | 4.9 | 6.3 | 6.0 | 8.3 | 4.6 | 26 |
+| `null` | 10.9 | 5.7 | 6.4 | 7.9 | 9.2 | 4.6 | 96 |
+| `null-graphite` | 9.1 | 4.9 | 6.3 | 6.0 | 8.3 | 4.6 | 26 |
 | `tabby` | 8.9 | 4.8 | 8.5 | 10.2 | 10.4 | 4.9 | 64 |
 | `dracula` | 9.9 | 5.4 | 5.6 | 7.7 | 9.4 | 4.6 | 60 |
 | `one-dark` | 6.4 | 4.6 | 5.7 | 5.6 | 6.5 | 4.6 | 72 |
@@ -424,7 +424,7 @@ This is the only place hex colours and off-scale sizes are allowed in components
 | `ayu-dark` | 8.7 | 4.7 | 8.3 | 9.4 | 8.8 | 5.4 | 86 |
 | `cobalt2` | 9.4 | 5.2 | 4.6 | 5.2 | 7.4 | 4.6 | 68 |
 | `tomorrow-night` | 7.9 | 4.6 | 5.2 | 6.6 | 8.2 | 4.6 | 65 |
-| `lota-paper` | 12.6 | 4.7 | 4.6 | 5.3 | 5.1 | 4.6 | 26 |
+| `null-paper` | 12.6 | 4.7 | 4.6 | 5.3 | 5.1 | 4.6 | 26 |
 | `github-light` | 13.2 | 4.8 | 4.6 | 4.6 | 4.6 | 4.6 | 113 |
 | `dracula-light` | 11.9 | 4.7 | 4.9 | 4.5 | 4.6 | 4.6 | 96 |
 | `light-owl` | 10.3 | 4.5 | 4.6 | 4.5 | 4.6 | 4.6 | 86 |
@@ -437,7 +437,7 @@ This is the only place hex colours and off-scale sizes are allowed in components
 
 ## 10. Copy
 
-- Use the product's language (LOTA: English; a Vietnamese product uses full diacritics).
+- Use the product's language (NULL: English; a Vietnamese product uses full diacritics).
   Sentence case, terse. Labels are nouns, actions are verbs.
 - Empty states say what is missing and what to do next. No exclamation marks,
   no emoji, no "Oops".
@@ -477,7 +477,7 @@ on `<html>`, copy component CSS from `reference.html`.
 - **Self-coloured elements:** theme overrides on `Button` use two classes, so `sx` colours on a `Button` lose.
   Elements that colour themselves by state (palette cells, segmented toggles) use `ButtonBase`.
 - **Dialog content:** put the scroll-edge fade in `MuiDialogContent` under
-  `@supports (animation-timeline: scroll())`, using the `lota-scroll-edges` keyframes from `tokens.css`.
+  `@supports (animation-timeline: scroll())`, using the `null-scroll-edges` keyframes from `tokens.css`.
 - **Dialog forms:** put a `<form>` inside a dialog as `<Box component="form">`, and make it a flex column in
   the `MuiDialog` paper override.
 
@@ -515,5 +515,5 @@ on `<html>`, copy component CSS from `reference.html`.
 - [ ] Icons all come from the one stroke set; no `@mui/icons-material` or other icon packs.
 - [ ] Icon buttons are named and tooltipped; `:focus-visible` is visible; reduced motion is respected.
 - [ ] Dialog actions always visible, with a scroll-edge fade; long lists paginated; loading shows skeletons; empty states written.
-- [ ] Looks right in `lota` and one light theme, at 1440 / 1024 / 820 / 390px.
+- [ ] Looks right in `null` and one light theme, at 1440 / 1024 / 820 / 390px.
 - [ ] Compared side by side with `reference.html` in the same theme and density.

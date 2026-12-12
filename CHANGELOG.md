@@ -5,17 +5,17 @@ formula changes what users see, so it is at least a minor version.
 
 ## 2.2.0 — 2026-12-10
 
-- The default theme `lota` now uses the Night Owl colours: canvas `#011627`, text `#d6deeb`,
+- The default theme `null` now uses the Night Owl colours: canvas `#011627`, text `#d6deeb`,
   accent `#82aaff`, status `#22da6e` / `#addb67` / `#f65a56`. The old warm default moves to the
-  new id `lota-graphite`. `night-owl` is no longer a separate theme; `data-theme="night-owl"`
+  new id `null-graphite`. `night-owl` is no longer a separate theme; `data-theme="night-owl"`
   still works and falls back to the default.
 
 ## 2.1.0 — 2026-12-10
 
 First public release.
 
-- Accent kept at least ΔE 25 from every status colour. The warning colour in LOTA Graphite and
-  LOTA Paper moves from amber to yellow ochre.
+- Accent kept at least ΔE 25 from every status colour. The warning colour in NULL Graphite and
+  NULL Paper moves from amber to yellow ochre.
 - Every theme measured: text, muted text, accent and status colours reach 4.5:1 on panel, surface
   and canvas. Per-theme `--muted` overrides where needed. `scripts/check-contrast.py` runs in CI.
 - Lighter tints: `--tint-fill` 9%, `--tint-line` 38%; `--accent-wash` 7% (6% on light themes).
@@ -34,8 +34,8 @@ First public release.
 ## 2.0.0
 
 - Two density profiles (Console, App) on one token set; Inter as an alternative sans.
-- Three light themes (`lota-paper`, `github-light`, `dracula-light`).
+- Three light themes (`null-paper`, `github-light`, `dracula-light`).
 
 ## 1.0.0
 
-- Extracted from the LOTA log-tail monitor: seed colours, derived surfaces, IBM Plex, 16 dark themes.
+- Extracted from the real-time log-tail monitor (now NULL): seed colours, derived surfaces, IBM Plex, 16 dark themes.

@@ -1,10 +1,10 @@
 <!DOCTYPE html>
-<html lang="en" data-theme="lota">
+<html lang="en" data-theme="null">
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>LOTA design reference · v2.2</title>
-  <!-- Specimen of the LOTA design language (v2.2). All values come from ./tokens.css
+  <title>NULL design reference · v2.2</title>
+  <!-- Specimen of the NULL design language (v2.2). All values come from ./tokens.css
        (which also loads ./fonts/fonts.css). Use the switcher to see every theme,
        both density profiles and both sans faces. -->
   <link rel="stylesheet" href="./tokens.css" />
@@ -925,7 +925,7 @@
     .tag.strong { color: var(--text); font-weight: 600; }
     .chip-s::before { content: ""; width: 6px; height: 6px; border-radius: 1px; background: var(--c); }
     .chip-s.ok { --c: var(--green); } .chip-s.warn { --c: var(--amber); } .chip-s.err { --c: var(--red); } .chip-s.acc { --c: var(--accent); }
-    .chip-s.live::before { animation: lota-blink 2s steps(2, jump-none) infinite; }
+    .chip-s.live::before { animation: null-blink 2s steps(2, jump-none) infinite; }
     .alerts { display: grid; gap: 8px; }
     .alert { --c: var(--accent); display: flex; gap: 10px; align-items: flex-start; padding: 9px 12px; border-radius: var(--r-2); font-size: var(--fs-md); line-height: 1.5;
       border: 1px solid color-mix(in srgb, var(--c) var(--tint-line), var(--border)); background: color-mix(in srgb, var(--c) var(--tint-fill), var(--surface)); }
@@ -1044,7 +1044,7 @@
       <div class="brand" title="Real-time log tail monitoring system by Bach Nguyen">
         <svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="8" width="32" height="8" rx="2" fill="var(--muted)" opacity="0.65"/><rect x="6" y="20" width="46" height="8" rx="2" fill="var(--text)" opacity="0.82"/><rect x="6" y="32" width="28" height="8" rx="2" fill="var(--text)" opacity="0.82"/><rect x="6" y="44" width="12" height="12" rx="2" fill="var(--accent)"/><rect x="22" y="44" width="36" height="12" rx="2" fill="var(--accent)"/></svg>
         <div class="brand-text">
-          <span class="brand-name">LOTA</span>
+          <span class="brand-name">NULL</span>
           <span class="brand-desc" aria-label="Real-time log tail monitoring system by Bach Nguyen">
             <span>Real-time log tail monitoring</span>
             <span>system by <em>Bach Nguyen</em></span>
@@ -1137,21 +1137,21 @@
     </header>
 
     <main class="spec">
-      <h1>LOTA design reference · v2.2</h1>
-      <p class="lead">Industrial / ops-console language: one accent per theme, flat 1px hairlines, near-square corners, no gradients or glows. Two density profiles share every token: <b>Console</b> (the LOTA toolbar above) and <b>App</b> (forms and admin apps, section 3). All values come from <b>tokens.css</b>; rules are in <b>DESIGN.md</b>.</p>
+      <h1>NULL design reference · v2.2</h1>
+      <p class="lead">Industrial / ops-console language: one accent per theme, flat 1px hairlines, near-square corners, no gradients or glows. Two density profiles share every token: <b>Console</b> (the NULL toolbar above) and <b>App</b> (forms and admin apps, section 3). All values come from <b>tokens.css</b>; rules are in <b>DESIGN.md</b>.</p>
 
       <div class="switcher" role="group" aria-label="Specimen settings">
         <label>Theme
           <select id="themeSel" aria-label="Theme">
             <optgroup label="Dark">
-              <option value="lota">LOTA Night Owl</option><option value="lota-graphite">LOTA Graphite</option><option value="github-dark">GitHub Dark</option><option value="nord">Nord</option>
+              <option value="null">NULL Night Owl</option><option value="null-graphite">NULL Graphite</option><option value="github-dark">GitHub Dark</option><option value="nord">Nord</option>
               <option value="tokyo-night">Tokyo Night</option><option value="catppuccin-mocha">Catppuccin Mocha</option><option value="dracula">Dracula</option>
               <option value="one-dark">One Dark</option><option value="gruvbox-dark">Gruvbox Dark</option><option value="solarized-dark">Solarized Dark</option>
               <option value="monokai">Monokai</option><option value="material">Material</option>
               <option value="ayu-dark">Ayu Dark</option><option value="cobalt2">Cobalt2</option><option value="tomorrow-night">Tomorrow Night</option><option value="tabby">Tabby</option>
             </optgroup>
             <optgroup label="Light">
-              <option value="lota-paper">LOTA Paper</option><option value="github-light">GitHub Light</option><option value="dracula-light">Dracula Light</option><option value="light-owl">Light Owl</option>
+              <option value="null-paper">NULL Paper</option><option value="github-light">GitHub Light</option><option value="dracula-light">Dracula Light</option><option value="light-owl">Light Owl</option>
             </optgroup>
           </select>
         </label>
@@ -1194,7 +1194,7 @@
           <div><small>sm · 12 · Console body, hints</small><span style="font-size:var(--fs-sm);color:var(--muted)">Leave empty for a 3-option question.</span></div>
           <div><small>xs · 11 · eyebrow (caps)</small><span style="font-size:var(--fs-xs);font-weight:600;letter-spacing:var(--ls-caps);text-transform:uppercase;color:var(--muted)">Available topics</span></div>
           <div><small>data · Plex Mono / tabular</small><span style="font-family:var(--mono);font-size:var(--fs-sm)">200 GET /api/v1/sign 0.012s&nbsp; 0O 1lI {} []</span></div>
-          <div><small>brand · mono 600 · 3px</small><span class="brand-name">LOTA</span></div>
+          <div><small>brand · mono 600 · 3px</small><span class="brand-name">NULL</span></div>
         </div>
       </section>
 
@@ -1251,7 +1251,7 @@
         <div>
           <h2>Console · sign-in card</h2>
           <div class="card">
-            <div class="brand"><svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="8" width="32" height="8" rx="2" fill="var(--muted)" opacity="0.65"/><rect x="6" y="20" width="46" height="8" rx="2" fill="var(--text)" opacity="0.82"/><rect x="6" y="32" width="28" height="8" rx="2" fill="var(--text)" opacity="0.82"/><rect x="6" y="44" width="12" height="12" rx="2" fill="var(--accent)"/><rect x="22" y="44" width="36" height="12" rx="2" fill="var(--accent)"/></svg><div><div class="brand-name" style="font-size:18px;line-height:1">LOTA</div><div style="margin-top:4px;font-size:11.5px;color:var(--muted)">Sign in to continue</div></div></div>
+            <div class="brand"><svg class="logo" viewBox="0 0 64 64" aria-hidden="true"><rect x="6" y="8" width="32" height="8" rx="2" fill="var(--muted)" opacity="0.65"/><rect x="6" y="20" width="46" height="8" rx="2" fill="var(--text)" opacity="0.82"/><rect x="6" y="32" width="28" height="8" rx="2" fill="var(--text)" opacity="0.82"/><rect x="6" y="44" width="12" height="12" rx="2" fill="var(--accent)"/><rect x="22" y="44" width="36" height="12" rx="2" fill="var(--accent)"/></svg><div><div class="brand-name" style="font-size:18px;line-height:1">NULL</div><div style="margin-top:4px;font-size:11.5px;color:var(--muted)">Sign in to continue</div></div></div>
             <label class="f">Access key</label><input class="big" type="password" value="••••••••" />
             <div class="err">Incorrect key.</div>
             <button class="primary" type="button">Sign in</button>
@@ -1425,7 +1425,7 @@
           if (b.dataset.v) root.dataset[attr] = b.dataset.v; else delete root.dataset[attr];
         });
       });
-      // Deep link: reference.html#theme=lota-paper&density=app&font=inter
+      // Deep link: reference.html#theme=null-paper&density=app&font=inter
       var q = new URLSearchParams(location.hash.slice(1));
       if (q.get('theme')) { sel.value = q.get('theme'); root.dataset.theme = q.get('theme'); }
       ['density', 'font'].forEach(function (k) {

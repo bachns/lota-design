@@ -1,9 +1,9 @@
 ---
-name: lota-design
-description: Apply the LOTA "industrial / ops-console" UI language (v2.2) — six seed colours with everything else derived, one accent per theme, flat 1px hairlines, near-square corners (≤6px), no gradients or glows; IBM Plex Sans (or Inter) + IBM Plex Mono; one Lucide stroke icon set; a 7-step type scale; AA contrast in every dark and light theme; a dense Console profile and a roomier App profile for admin/forms. Use when building or restyling an interface (dashboard, monitoring or admin tool, exam/assessment app, log viewer, toolbar, form, dialog, table, settings panel) to match LOTA, or when asked for a design that "doesn't look AI-made", "industrial", "ops console", "terminal-like" or "like LOTA".
+name: null-design
+description: Apply the NULL "industrial / ops-console" UI language (v2.2) — six seed colours with everything else derived, one accent per theme, flat 1px hairlines, near-square corners (≤6px), no gradients or glows; IBM Plex Sans (or Inter) + IBM Plex Mono; one Lucide stroke icon set; a 7-step type scale; AA contrast in every dark and light theme; a dense Console profile and a roomier App profile for admin/forms. Use when building or restyling an interface (dashboard, monitoring or admin tool, exam/assessment app, log viewer, toolbar, form, dialog, table, settings panel) to match NULL, or when asked for a design that "doesn't look AI-made", "industrial", "ops console", "terminal-like" or "like NULL".
 ---
 
-# LOTA design (v2.2)
+# NULL design (v2.2)
 
 A complete, already-approved visual language. Do not reinvent it: load the files
 and follow them.
@@ -14,7 +14,7 @@ and follow them.
 | :-- | :-- |
 | `DESIGN.md` | Principles, the two profiles, colour/theme rules, typography, every component spec, accessibility (with measured contrast per theme), MUI notes, Do/Don't, checklist. **Read first.** |
 | `tokens.css` | All variables: seeds, derived surfaces, type, radii, sizes, spacing, motion; `data-density="app"`, `data-font="inter"`; 16 dark + 4 light `[data-theme]` blocks; base styles (focus, scrollbars, keyframes, reduced motion). Copy into the project. |
-| `reference.html` | Live specimen. Open it and use its switcher (theme · density · sans) or deep-link `reference.html#theme=lota-paper&density=app&font=inter`. Copy component CSS from its `<style>` block. |
+| `reference.html` | Live specimen. Open it and use its switcher (theme · density · sans) or deep-link `reference.html#theme=null-paper&density=app&font=inter`. Copy component CSS from its `<style>` block. |
 | `themes.json` | 16-colour ANSI palettes for the dark themes (terminal/log colouring, theme pickers). |
 | `fonts/` | Self-hosted IBM Plex Sans + Mono and Inter (latin + vietnamese) and `fonts.css`. |
 
@@ -30,7 +30,7 @@ and follow them.
 5. Match the project's stack, keep the values identical. With React + MUI, follow
    `DESIGN.md` §11 (MUI 9 class names, `ButtonBase` for self-coloured cells, flex-column
    forms in dialogs).
-6. Verify with `DESIGN.md` §13: screenshot in `lota` and one light theme, at
+6. Verify with `DESIGN.md` §13: screenshot in `null` and one light theme, at
    1440 / 1024 / 820 / 390px, next to `reference.html` in the same theme and density;
    grep for `gradient`, `blur(`, glow shadows, radius > 6px and stray hex.
 
@@ -51,7 +51,7 @@ and follow them.
 
 ## Implementations
 
-- **LOTA** log-tail monitor — Console profile, Plex Sans + Mono, dark themes:
+- Real-time log-tail monitor — Console profile, Plex Sans + Mono, dark themes:
   [github.com/bachns/lota](https://github.com/bachns/lota) (`web/index.html`, `web/login.html`).
 - An internal **exam/assessment system** — App profile, Inter, 3 dark + 3 light themes,
   React + MUI 9 (pattern in `DESIGN.md` §11).
@@ -63,4 +63,4 @@ If a product and this skill disagree, the product is newer: update this skill fr
 
 The skill folder works unchanged in any agent that reads `SKILL.md` folders. For Cursor,
 Copilot, Codex, Gemini and others, see `adapters/` in the repository:
-https://github.com/bachns/lota-design
+https://github.com/bachns/null-design

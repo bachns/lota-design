@@ -1,16 +1,16 @@
 #!/usr/bin/env bash
-# Link the lota-design skill into the global skill folders of agents that read
+# Link the null-design skill into the global skill folders of agents that read
 # SKILL.md folders. Safe to re-run; `git pull` in this repo then updates every agent.
 #
 #   ./adapters/install.sh            link for Claude Code, Antigravity and ~/.agents
 #   ./adapters/install.sh --copy     copy instead of symlink
 set -euo pipefail
 
-SRC="$(cd "$(dirname "${BASH_SOURCE[0]}")/../skills/lota-design" && pwd)"
+SRC="$(cd "$(dirname "${BASH_SOURCE[0]}")/../skills/null-design" && pwd)"
 MODE="${1:-}"
 
 install_to() {  # install_to <skills-dir>
-  local dest="$1/lota-design"
+  local dest="$1/null-design"
   mkdir -p "$1"
   if [ "$SRC" -ef "$dest" ]; then echo "ok      $dest"; return; fi
   if [ -e "$dest" ] && [ ! -L "$dest" ]; then

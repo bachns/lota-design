@@ -1,9 +1,9 @@
 {
-  "_comment": "UI chrome is derived from background/foreground/accent (see tokens.css). 'ansi' = black red green yellow blue magenta cyan white, then the 8 bright variants. The default theme is 'lota' (Night Owl colours); 'lota-graphite' is the pre-2.2 warm default. UI seeds may pick a different swatch than the ANSI list for contrast (e.g. Nord accent #81a1c1). Light themes have no ANSI palette here; their seeds are in tokens.css.",
-  "default": "lota",
+  "_comment": "UI chrome is derived from background/foreground/accent (see tokens.css). 'ansi' = black red green yellow blue magenta cyan white, then the 8 bright variants. The default theme is 'null' (Night Owl colours); 'null-graphite' is the pre-2.2 warm default. UI seeds may pick a different swatch than the ANSI list for contrast (e.g. Nord accent #81a1c1). Light themes have no ANSI palette here; their seeds are in tokens.css.",
+  "default": "null",
   "themes": {
-    "lota": {
-      "name": "LOTA Night Owl (default)",
+    "null": {
+      "name": "NULL Night Owl (default)",
       "background": "#011627",
       "foreground": "#d6deeb",
       "accent": "#82aaff",
@@ -290,8 +290,8 @@
         "#ffffff"
       ]
     },
-    "lota-graphite": {
-      "name": "LOTA Graphite",
+    "null-graphite": {
+      "name": "NULL Graphite",
       "background": "#1b1a17",
       "foreground": "#d6d0c4",
       "accent": "#e5a04a",

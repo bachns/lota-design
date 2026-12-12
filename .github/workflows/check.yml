@@ -20,11 +20,11 @@ jobs:
         run: python3 scripts/check-contrast.py
       - name: Manifests are valid JSON
         run: |
-          for f in .claude-plugin/*.json skills/lota-design/themes.json; do
+          for f in .claude-plugin/*.json skills/null-design/themes.json; do
             python3 -m json.tool "$f" > /dev/null && echo "ok $f"
           done
       - name: No banned styles in the specimen or tokens
         run: |
           ! grep -nE 'backdrop-filter|filter: *blur|(linear|radial|conic)-gradient' \
-              skills/lota-design/tokens.css skills/lota-design/reference.html \
+              skills/null-design/tokens.css skills/null-design/reference.html \
             | grep -v 'mask-image'

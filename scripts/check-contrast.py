@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Check every theme in tokens.css against the LOTA v2.1 colour rules.
+"""Check every theme in tokens.css against the NULL v2.1 colour rules.
 
 For each [data-theme] (and the :root default) it rebuilds --panel, --surface and
 --muted the same way tokens.css does (color-mix in sRGB), then checks:
@@ -67,7 +67,7 @@ def parse(css):
     themes = {}
 
     root = re.search(r":root\s*\{(.*?)\n\}", css, re.S).group(1)
-    themes["lota"] = dict(seed_re.findall(root))
+    themes["null"] = dict(seed_re.findall(root))
     default_muted = int(muted_re.search(root).group(1))
 
     # The block that lists the light themes and holds their derivation.
@@ -113,7 +113,7 @@ def check(name, t):
 def main():
     args = [a for a in sys.argv[1:] if not a.startswith("--")]
     markdown = "--markdown" in sys.argv
-    path = Path(args[0]) if args else Path(__file__).resolve().parent.parent / "skills/lota-design/tokens.css"
+    path = Path(args[0]) if args else Path(__file__).resolve().parent.parent / "skills/null-design/tokens.css"
     themes = parse(path.read_text(encoding="utf-8"))
 
     failed = 0
